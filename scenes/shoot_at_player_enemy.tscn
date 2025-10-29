@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://bovohnwpd2u5m"]
+
+[ext_resource type="Texture2D" uid="uid://n367yyxowcf8" path="res://icon.svg" id="1_lg2ku"]
+[ext_resource type="Script" path="res://scripts/shoot_at_player_enemy.gd" id="1_q2gmc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6i3if"]
+
+[node name="shoot_at_player_enemy" type="Node2D"]
+script = ExtResource("1_q2gmc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_lg2ku")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_6i3if")
+
+[node name="enemyhealthbar" type="ProgressBar" parent="."]
+offset_left = -22.0
+offset_top = 25.0
+offset_right = 63.0
+offset_bottom = 52.0
+scale = Vector2(0.535658, 0.281879)
+max_value = 5.0
+step = 1.0
+show_percentage = false
+
+[connection signal="timeout" from="Timer" to="." method="timeout"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="screen_exited"]

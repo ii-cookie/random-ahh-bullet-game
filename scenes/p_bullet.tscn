@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://q8cdpl6dl4q1"]
+
+[ext_resource type="Texture2D" uid="uid://dxaht66e2u8y4" path="res://Osu!_Logo_2016.svg.png" id="1_6jaj1"]
+[ext_resource type="Script" path="res://scripts/p_bullet.gd" id="1_ev0uw"]
+
+[node name="p_bullet" type="Node2D"]
+script = ExtResource("1_ev0uw")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("1_6jaj1")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(-24, -27)
+target_position = Vector2(49, 54)
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="screen_exited"]

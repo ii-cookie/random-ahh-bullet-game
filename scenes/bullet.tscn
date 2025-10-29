@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://ddgsujptc747"]
+
+[ext_resource type="Texture2D" uid="uid://n367yyxowcf8" path="res://icon.svg" id="1_f2256"]
+[ext_resource type="Script" path="res://scripts/bullet.gd" id="1_u4gxf"]
+
+[node name="bullet" type="Node2D"]
+script = ExtResource("1_u4gxf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_f2256")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(-5, -5)
+target_position = Vector2(11, 11)
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="screen_exited"]
